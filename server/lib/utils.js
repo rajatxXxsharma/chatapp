@@ -1,5 +1,9 @@
 import jwt from 'jsonwebtoken'
 export const generateToken = (userId, res) => {
+    const { JWT_SECRET } = process.env;
+    if (!JWT_SECRET) {
+        throw new Error("jwt secret is not configured")
+    }
     const token = jwt.sign({ userId: userId }, process.env.JWT_SECRET, {
         expiresIn: "7d"
     });
